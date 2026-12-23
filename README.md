@@ -16,6 +16,7 @@ Check a download against `SHA256SUMS.txt` in the same release:
 5. **File names:** `<app>-<version>-<platform>[-<arch>].<ext>`, for example `myapp-1.2.0-windows-x64.exe`.
    - platform: `windows`, `macos`, `linux`, `android`, `vscode`, `chrome`, `firefox`
    - arch (optional): `x64`, `arm64`, `universal`
+   A user guide or brochure may be attached as `<app>-<version>-user-guide.pdf` or `-brochure.pdf`.
 6. **Every release has `SHA256SUMS.txt`** covering every file.
 7. **Never replace a published file.** Fix it in a new version.
 8. **No secrets or extras:** no `.env` files, keys, source maps, mapping files or debug symbols.

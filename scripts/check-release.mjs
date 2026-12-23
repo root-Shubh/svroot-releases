@@ -15,11 +15,12 @@ function check(folder, tag, prerelease) {
       '-(windows|macos|linux|android|vscode|chrome|firefox)(-(x64|arm64|universal))?' +
       '\\.(exe|msi|zip|dmg|pkg|AppImage|deb|rpm|tar\\.gz|apk|vsix|xpi)$',
   );
+  const doc = new RegExp(`^${app}-${version.replaceAll('.', '\\.')}-(user-guide|brochure)\\.pdf$`);
   const errors = prerelease ? ['pre-releases are not allowed'] : [];
   const all = readdirSync(folder);
   const files = all.filter((f) => f !== SUMS);
-  if (!files.length) errors.push('no build files attached');
-  errors.push(...files.filter((f) => !name.test(f)).map((f) => `bad file name: ${f}`));
+  if (!files.some((f) => name.test(f))) errors.push('no build files attached');
+  errors.push(...files.filter((f) => !name.test(f) && !doc.test(f)).map((f) => `bad file name: ${f}`));
   if (!all.includes(SUMS)) return [...errors, `${SUMS} is missing`];
   const sums = new Map(
     readFileSync(join(folder, SUMS), 'utf8')
