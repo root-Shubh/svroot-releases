@@ -1,7 +1,10 @@
 name: Check release
 on:
-  release:
-    types: [published, edited]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to check
+        required: true
 permissions:
   contents: read
 jobs:
@@ -14,12 +17,14 @@ jobs:
       - name: Download assets
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ inputs.tag }}
         run: |
           mkdir assets
           gh release download "$TAG" --dir assets || true
       - name: Check
         env:
-          TAG: ${{ github.event.release.tag_name }}
-          PRE: ${{ github.event.release.prerelease }}
-        run: node scripts/check-release.mjs assets "$TAG" "$PRE"
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PRE=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)
+          node scripts/check-release.mjs assets "$TAG" "$PRE"
