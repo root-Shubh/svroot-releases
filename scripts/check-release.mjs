@@ -15,24 +15,7 @@ function check(folder, tag, prerelease) {
       '-(windows|macos|linux|android|vscode|chrome|firefox)(-(x64|arm64|universal))?' +
       '\\.(exe|msi|zip|dmg|pkg|AppImage|deb|rpm|tar\\.gz|apk|vsix|xpi)$',
   );
-  const doc = new RegExp(`^${app}-${version.replaceAll('.', '\\.')}-(user-guide|brochure)\\.pdf// Checks a release's tag, file names and SHA256SUMS.txt against the README rules.
-// Usage: node check-release.mjs <folder with downloaded assets> <tag> <prerelease: true|false>
-import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-
-const SUMS = 'SHA256SUMS.txt';
-
-function check(folder, tag, prerelease) {
-  const match = /^([a-z0-9]+(?:-[a-z0-9]+)*)-v(\d+\.\d+\.\d+)$/.exec(tag);
-  if (!match) return [`tag '${tag}' is not <app>-v<MAJOR.MINOR.PATCH>`];
-  const [, app, version] = match;
-  const name = new RegExp(
-    `^${app}-${version.replaceAll('.', '\\.')}` +
-      '-(windows|macos|linux|android|vscode|chrome|firefox)(-(x64|arm64|universal))?' +
-      '\\.(exe|msi|zip|dmg|pkg|AppImage|deb|rpm|tar\\.gz|apk|vsix|xpi)$',
-  );
-);
+  const doc = new RegExp(`^${app}-${version.replaceAll('.', '\\.')}-(user-guide|brochure)\\.pdf$`);
   const errors = prerelease ? ['pre-releases are not allowed'] : [];
   const all = readdirSync(folder);
   const files = all.filter((f) => f !== SUMS);
