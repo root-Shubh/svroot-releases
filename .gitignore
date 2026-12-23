@@ -1,0 +1,15 @@
+# Binaries belong on GitHub Releases, not in git.
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.apk
+*.aab
+*.vsix
+*.xpi
+*.zip
+*.tar.gz
+*.AppImage
+*.deb
+*.rpm
+.env*
